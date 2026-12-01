@@ -1,0 +1,27 @@
+#SPDX-License-Identifier: MIT-0
+# tasks file for lighthouse-role
+
+- name: Install git and nginx
+  ansible.builtin.apt:
+    name:
+      - git
+      - nginx
+    state: present
+    update_cache: true
+  become: true
+
+- name: Clone LightHouse repository
+  ansible.builtin.git:
+    repo: "{{ lighthouse_vcs }}"
+    dest: "{{ lighthouse_location_dir }}"
+    version: master
+  become: true
+
+- name: Configure Nginx for LightHouse
+  ansible.builtin.template:
+    src: lighthouse.conf.j2
+    dest: /etc/nginx/sites-enabled/lighthouse.conf
+    mode: "0644"
+  become: true
+  notify: Reload nginx
+

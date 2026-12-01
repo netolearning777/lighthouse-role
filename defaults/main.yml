@@ -1,0 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+# defaults file for lighthouse-role
+
+lighthouse_vcs: "https://github.com"
+lighthouse_location_dir: "/var/www/lighthouse"
