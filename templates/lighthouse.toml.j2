@@ -1,7 +1,9 @@
 server {
-    listen 80;
-    server_name localhost;
-    access_log /var/log/nginx/lighthouse_access.log;
+    listen {{ lighthouse_nginx_port }};
+    server_name {{ lighthouse_nginx_server_name }};
+
+    access_log /var/log/nginx/lighthouse-access.log;
+    error_log /var/log/nginx/lighthouse-error.log;
 
     location / {
         root {{ lighthouse_location_dir }};

@@ -1,3 +1,9 @@
 #SPDX-License-Identifier: MIT-0
----
 # vars file for lighthouse-role
+---
+lighthouse_packages:
+  - git
+  - nginx
+
+lighthouse_nginx_conf_path: "/etc/nginx/conf.d/lighthouse.conf"
+lighthouse_nginx_user: "nginx"
