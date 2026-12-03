@@ -6,4 +6,4 @@ lighthouse_packages:
   - nginx
 
 lighthouse_nginx_conf_path: "/etc/nginx/conf.d/lighthouse.conf"
-lighthouse_nginx_user: "nginx"
+lighthouse_nginx_user: "www-data"
