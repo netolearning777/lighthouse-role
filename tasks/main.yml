@@ -39,6 +39,13 @@
     group: "{{ lighthouse_nginx_user }}"
     recurse: true
   become: true
+  
+- name: Remove default Nginx site configuration
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  become: true
+  notify: Reload nginx
 
 - name: Apply Nginx configuration for Lighthouse
   ansible.builtin.template:
